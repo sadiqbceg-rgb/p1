@@ -1,0 +1,599 @@
+@import "tailwindcss";
+
+/* ============================================================
+   MERCURY DESIGN SYSTEM — "Alpine banking at blue hour"
+   ------------------------------------------------------------
+   Tokens below are taken verbatim from design/theme.css and
+   design/variables.css. Nothing here overrides a supplied value;
+   the only additions are:
+     - Tailwind v4 `--text-*--line-height` / `--text-*--letter-spacing`
+       descriptors, which pair the supplied leading/tracking values
+       to their font-size utility (the supplied `--leading-*` /
+       `--tracking-*` names are kept as-is and still resolvable).
+     - `--font-weight-*` entries, so the intermediate weight axis
+       (360/420/480/530) is reachable as utilities.
+     - Named radii from variables.css (nav/tags/cards/inputs/buttons).
+     - Layout constants from variables.css.
+   ============================================================ */
+
+@theme {
+  /* Colors */
+  --color-onyx-canvas: #171721;
+  --color-graphite-card: #1e1e2a;
+  --color-obsidian-button: #272735;
+  --color-slate-border: #70707d;
+  --color-mist-border: #e2e3ed;
+  --color-ash-text: #c3c3cc;
+  --color-ivory-text: #ededf3;
+  --color-cobalt: #5266eb;
+  --color-pure-white: #ffffff;
+
+  /* Typography — families.
+     arcadia / arcadiaDisplay are proprietary. DESIGN.md nominates
+     Inter as the arcadia substitute; arcadiaDisplay's nominated
+     substitute (Söhne Breit) is also proprietary, so Archivo — a
+     variable grotesque with a width axis — carries the "wide-set,
+     architectural" display role. Both are loaded via next/font. */
+  --font-arcadia: var(--font-inter), ui-sans-serif, system-ui, -apple-system,
+    BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-arcadiadisplay: var(--font-archivo), ui-sans-serif, system-ui,
+    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+  /* Typography — scale */
+  --text-caption: 12px;
+  --text-caption--line-height: 1;
+  --text-caption--letter-spacing: 0.12px;
+  --leading-caption: 1;
+  --tracking-caption: 0.12px;
+
+  --text-body-sm: 14px;
+  --text-body-sm--line-height: 1;
+  --text-body-sm--letter-spacing: 0.07px;
+  --leading-body-sm: 1;
+  --tracking-body-sm: 0.07px;
+
+  --text-body: 16px;
+  --text-body--line-height: 1.5;
+  --leading-body: 1.5;
+
+  --text-body-lg: 18px;
+  --text-body-lg--line-height: 1.35;
+  --leading-body-lg: 1.35;
+
+  --text-subheading: 21px;
+  --text-subheading--line-height: 1.35;
+  --leading-subheading: 1.35;
+
+  --text-heading-sm: 28px;
+  --text-heading-sm--line-height: 1.2;
+  --text-heading-sm--letter-spacing: 0.42px;
+  --leading-heading-sm: 1.2;
+  --tracking-heading-sm: 0.42px;
+
+  --text-heading: 32px;
+  --text-heading--line-height: 1.15;
+  --text-heading--letter-spacing: 0.48px;
+  --leading-heading: 1.15;
+  --tracking-heading: 0.48px;
+
+  --text-heading-lg: 42px;
+  --text-heading-lg--line-height: 1.15;
+  --text-heading-lg--letter-spacing: 0.42px;
+  --leading-heading-lg: 1.15;
+  --tracking-heading-lg: 0.42px;
+
+  --text-display: 65px;
+  --text-display--line-height: 1.1;
+  --leading-display: 1.1;
+
+  /* Typography — the intermediate weight axis */
+  --font-weight-w360: 360;
+  --font-weight-regular: 400;
+  --font-weight-w420: 420;
+  --font-weight-w480: 480;
+  --font-weight-w530: 530;
+
+  /* Spacing — the discrete token scale. Explicit `--spacing-<n>` entries win
+     over the computed scale, so `gap-24` resolves to the 24px token rather
+     than 24 × the base unit.
+
+     The base unit itself (tokens.json → spacing.unit) must stay defined:
+     Tailwind compiles zero-valued utilities such as `inset-x-0`, `top-0` and
+     `bottom-0` to calc(var(--spacing) * 0), and without it those declarations
+     are invalid and get dropped — which silently breaks fixed positioning. */
+  --spacing: 4px;
+  --spacing-4: 4px;
+  --spacing-8: 8px;
+  --spacing-12: 12px;
+  --spacing-16: 16px;
+  --spacing-20: 20px;
+  --spacing-24: 24px;
+  --spacing-32: 32px;
+  --spacing-40: 40px;
+  --spacing-56: 56px;
+  --spacing-72: 72px;
+  --spacing-112: 112px;
+  --spacing-128: 128px;
+
+  /* Border radius */
+  --radius-md: 4px;
+  --radius-lg: 8px;
+  --radius-xl: 12px;
+  --radius-3xl: 32px;
+  --radius-3xl-2: 40px;
+
+  /* Named radii (variables.css) */
+  --radius-nav: 40px;
+  --radius-tags: 40px;
+  --radius-cards: 12px;
+  --radius-inputs: 32px;
+  --radius-buttons: 32px;
+  --radius-default: 4px;
+}
+
+@theme static {
+  /* Motion — a single easing and two durations, so every transition
+     in the system moves the same way. */
+  --ease-mercury: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-quick: 180ms;
+  --duration-reveal: 420ms;
+}
+
+:root {
+  /* Layout constants (variables.css) */
+  --page-max-width: 1200px;
+  --section-gap: 72px;
+  --card-padding: 32px;
+  --element-gap: 12px;
+
+  /* Surfaces (variables.css) */
+  --surface-onyx-canvas: #171721;
+  --surface-graphite-card: #1e1e2a;
+  --surface-obsidian-button: #272735;
+
+  /* Gutter tracks the viewport so full-bleed rules stay aligned. */
+  --page-gutter: var(--spacing-24);
+
+  color-scheme: dark;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --page-gutter: var(--spacing-40);
+  }
+}
+
+/* ------------------------------------------------------------
+   Base
+   ------------------------------------------------------------ */
+
+@layer base {
+  * {
+    border-color: color-mix(in oklab, var(--color-mist-border) 12%, transparent);
+    min-width: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    /* Clears the sticky navigation when jumping to an anchor. */
+    scroll-padding-top: var(--spacing-112);
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-onyx-canvas);
+    color: var(--color-ivory-text);
+    font-family: var(--font-arcadia);
+    font-size: var(--text-body);
+    font-weight: var(--font-weight-regular);
+    line-height: var(--leading-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    /* Nothing in this layout is horizontally scrollable. */
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-arcadiadisplay);
+    font-weight: var(--font-weight-w480);
+    color: var(--color-ivory-text);
+    text-wrap: balance;
+    /* Archivo's width axis, opened slightly — this is what gives display
+       copy the wide-set, architectural quality the type philosophy asks
+       for, standing in for Söhne Breit's proportions. */
+    font-stretch: 105%;
+  }
+
+  h1 {
+    font-stretch: 108%;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  /* Never remove the indicator — replace it with a system-native one. */
+  :focus-visible {
+    outline: 2px solid var(--color-cobalt);
+    outline-offset: 3px;
+    border-radius: var(--radius-md);
+  }
+
+  ::selection {
+    background-color: var(--color-cobalt);
+    color: var(--color-pure-white);
+  }
+
+  /* Inputs inherit the body face rather than the UA default. */
+  input,
+  textarea,
+  button,
+  select {
+    font: inherit;
+    color: inherit;
+  }
+
+  textarea {
+    resize: vertical;
+  }
+
+  img,
+  svg,
+  video {
+    display: block;
+    max-width: 100%;
+  }
+}
+
+/* ------------------------------------------------------------
+   Layout primitives
+   ------------------------------------------------------------ */
+
+@utility container-page {
+  width: 100%;
+  max-width: calc(var(--page-max-width) + 2 * var(--page-gutter));
+  margin-inline: auto;
+  padding-inline: var(--page-gutter);
+}
+
+/* 72px is the token rhythm; large viewports get one step more air,
+   which is the "spacious density" DESIGN.md asks for. */
+@utility section-y {
+  padding-block: var(--section-gap);
+
+  @media (min-width: 1024px) {
+    padding-block: var(--spacing-112);
+  }
+}
+
+/* ------------------------------------------------------------
+   Components
+   ------------------------------------------------------------ */
+
+@layer components {
+  /* Surface — graphite on onyx, 12px radius, 32px padding, no shadow.
+     Separation comes from the one-step value lift alone. */
+  .card {
+    background-color: var(--color-graphite-card);
+    border-radius: var(--radius-cards);
+    padding: var(--card-padding);
+    border: 1px solid transparent;
+    transition:
+      background-color var(--duration-quick) var(--ease-mercury),
+      border-color var(--duration-quick) var(--ease-mercury),
+      transform var(--duration-quick) var(--ease-mercury);
+  }
+
+  .card-interactive:hover {
+    background-color: var(--color-obsidian-button);
+    border-color: color-mix(
+      in oklab,
+      var(--color-mist-border) 18%,
+      transparent
+    );
+  }
+
+  /* The sole chromatic action. */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-8);
+    border-radius: var(--radius-buttons);
+    font-size: var(--text-body);
+    font-weight: var(--font-weight-w420);
+    line-height: 1;
+    /* 48px tall — comfortably over the 44px touch target floor. */
+    padding-block: var(--spacing-16);
+    padding-inline: var(--spacing-24);
+    white-space: nowrap;
+    cursor: pointer;
+    transition:
+      background-color var(--duration-quick) var(--ease-mercury),
+      color var(--duration-quick) var(--ease-mercury),
+      border-color var(--duration-quick) var(--ease-mercury),
+      opacity var(--duration-quick) var(--ease-mercury);
+  }
+
+  .btn-primary {
+    background-color: var(--color-cobalt);
+    color: var(--color-pure-white);
+    border: 1px solid transparent;
+  }
+
+  .btn-primary:hover {
+    background-color: color-mix(
+      in oklab,
+      var(--color-cobalt) 88%,
+      var(--color-pure-white)
+    );
+  }
+
+  .btn-ghost {
+    background-color: transparent;
+    color: var(--color-ivory-text);
+    border: 1px solid var(--color-ivory-text);
+  }
+
+  .btn-ghost:hover {
+    background-color: color-mix(
+      in oklab,
+      var(--color-ivory-text) 10%,
+      transparent
+    );
+  }
+
+  .btn:disabled,
+  .btn[aria-disabled="true"] {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+
+  /* Pill tag — 40px radius, obsidian fill. */
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    border-radius: var(--radius-tags);
+    background-color: var(--color-obsidian-button);
+    color: var(--color-ash-text);
+    font-size: var(--text-caption);
+    letter-spacing: var(--tracking-caption);
+    font-weight: var(--font-weight-w480);
+    line-height: 1;
+    padding-block: var(--spacing-8);
+    padding-inline: var(--spacing-12);
+  }
+
+  /* Small structural label above a section heading. */
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-8);
+    font-size: var(--text-caption);
+    font-weight: var(--font-weight-w480);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-ash-text);
+  }
+
+  .field-input {
+    width: 100%;
+    background-color: transparent;
+    border: 1px solid
+      color-mix(in oklab, var(--color-mist-border) 22%, transparent);
+    border-radius: var(--radius-inputs);
+    color: var(--color-ivory-text);
+    font-size: var(--text-body);
+    padding-block: var(--spacing-16);
+    padding-inline: var(--spacing-20);
+    transition:
+      border-color var(--duration-quick) var(--ease-mercury),
+      background-color var(--duration-quick) var(--ease-mercury);
+  }
+
+  /* Multi-line fields need a readable corner, not a 32px pill. */
+  .field-input[data-multiline="true"] {
+    border-radius: var(--radius-xl);
+    line-height: var(--leading-body);
+  }
+
+  .field-input::placeholder {
+    color: var(--color-ash-text);
+  }
+
+  .field-input:hover {
+    border-color: color-mix(
+      in oklab,
+      var(--color-mist-border) 38%,
+      transparent
+    );
+  }
+
+  .field-input:focus {
+    border-color: var(--color-mist-border);
+    background-color: color-mix(
+      in oklab,
+      var(--color-obsidian-button) 55%,
+      transparent
+    );
+  }
+
+  /* The palette has no semantic red and DESIGN.md forbids adding one, so an
+     invalid field is marked by weight instead of hue: a full-strength 2px
+     mist border against the 1px 22% default. Colour is never the only
+     signal — the field also carries aria-invalid and a described-by message. */
+  .field-input[aria-invalid="true"] {
+    border-width: 2px;
+    border-color: var(--color-mist-border);
+    background-color: color-mix(
+      in oklab,
+      var(--color-obsidian-button) 70%,
+      transparent
+    );
+  }
+
+  /* Compact secondary link. min-height is the one intentional off-scale
+     value in the system: the 44px touch-target floor sits between the 40px
+     and 56px spacing tokens, and accessibility wins that tie. */
+  .link-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-8);
+    min-height: 44px;
+    border-radius: var(--radius-3xl);
+    border: 1px solid
+      color-mix(in oklab, var(--color-mist-border) 25%, transparent);
+    color: var(--color-ivory-text);
+    font-size: var(--text-body-sm);
+    padding-block: var(--spacing-8);
+    padding-inline: var(--spacing-16);
+    transition: border-color var(--duration-quick) var(--ease-mercury);
+  }
+
+  .link-chip:hover {
+    border-color: color-mix(
+      in oklab,
+      var(--color-mist-border) 60%,
+      transparent
+    );
+  }
+
+  /* Square icon-only control, sized to the same 44px floor. */
+  .icon-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: var(--radius-3xl-2);
+    color: var(--color-ivory-text);
+    transition:
+      border-color var(--duration-quick) var(--ease-mercury),
+      color var(--duration-quick) var(--ease-mercury);
+  }
+
+  /* Hairline rule used to separate structural blocks. */
+  .rule {
+    height: 1px;
+    background-color: color-mix(
+      in oklab,
+      var(--color-slate-border) 45%,
+      transparent
+    );
+  }
+}
+
+/* ------------------------------------------------------------
+   Atmosphere
+   ------------------------------------------------------------
+   No stock photography is available for this project, so the
+   "blue hour" hero is built from palette-bound gradients: a cool
+   horizon glow, a fine architectural grid, and a grain wash.
+   Every colour below resolves to a system token.
+   ------------------------------------------------------------ */
+
+.atmosphere {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.atmosphere::before {
+  /* Horizon light — cobalt held far below text-contrast strength. */
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -30%;
+  width: min(1400px, 160%);
+  aspect-ratio: 2 / 1;
+  transform: translateX(-50%);
+  background: radial-gradient(
+    ellipse at 50% 50%,
+    color-mix(in oklab, var(--color-cobalt) 26%, transparent) 0%,
+    color-mix(in oklab, var(--color-cobalt) 8%, transparent) 42%,
+    transparent 70%
+  );
+  filter: blur(40px);
+}
+
+.atmosphere::after {
+  /* Grid — 80px architectural lattice, fading out toward the fold. */
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(
+      to right,
+      color-mix(in oklab, var(--color-mist-border) 6%, transparent) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      to bottom,
+      color-mix(in oklab, var(--color-mist-border) 6%, transparent) 1px,
+      transparent 1px
+    );
+  background-size: 80px 80px;
+  mask-image: radial-gradient(
+    ellipse 80% 60% at 50% 30%,
+    #000 0%,
+    transparent 100%
+  );
+}
+
+/* Grain keeps large flat darks from banding. */
+.grain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ------------------------------------------------------------
+   Motion — subtle scroll reveal (fade + 12px rise, plays once)
+   ------------------------------------------------------------ */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(12px);
+  transition:
+    opacity var(--duration-reveal) var(--ease-mercury),
+    transform var(--duration-reveal) var(--ease-mercury);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.reveal[data-revealed="true"] {
+  opacity: 1;
+  transform: none;
+}
+
+/* No-JS and crawler fallback: never leave content permanently hidden. */
+.no-js .reveal {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
